@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>I'm Sorry ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(180deg,#ffe6eb,#fff5f7,#ffffff);
+color:#444;
+}
+
+/* HEARTS */
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-1;
+}
+
+.hearts span{
+position:absolute;
+bottom:-100px;
+color:#ff8fab;
+animation:float 10s linear infinite;
+font-size:20px;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:30px;
+}
+
+.hero-box{
+background:rgba(255,255,255,0.5);
+backdrop-filter:blur(15px);
+border-radius:40px;
+padding:60px 40px;
+max-width:900px;
+box-shadow:0 10px 40px rgba(0,0,0,0.1);
+}
+
+.hero h1{
+font-size:80px;
+color:#ff4d6d;
+margin-bottom:30px;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+.hero p{
+font-size:28px;
+line-height:1.9;
+}
+
+.btn{
+display:inline-block;
+margin-top:40px;
+padding:18px 40px;
+background:#ff4d6d;
+color:white;
+text-decoration:none;
+border-radius:50px;
+font-size:22px;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.07);
+background:#ff3358;
+}
+
+/* SECTIONS */
+
+section{
+padding:120px 10%;
+}
+
+.title{
+text-align:center;
+font-size:55px;
+color:#ff4d6d;
+margin-bottom:60px;
+font-weight:900;
+}
+
+/* LETTER */
+
+.letter{
+background:white;
+border-radius:40px;
+padding:60px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+line-height:2.2;
+font-size:25px;
+}
+
+.letter p{
+margin-bottom:30px;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+transition:.4s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card .emoji{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.card p{
+font-size:22px;
+line-height:1.8;
+}
+
+/* TIMELINE */
+
+.timeline{
+position:relative;
+max-width:900px;
+margin:auto;
+}
+
+.timeline::before{
+content:'';
+position:absolute;
+left:50%;
+width:5px;
+height:100%;
+background:#ffb3c1;
+transform:translateX(-50%);
+}
+
+.timeline-item{
+width:50%;
+padding:20px 40px;
+position:relative;
+}
+
+.timeline-item:nth-child(odd){
+left:0;
+text-align:right;
+}
+
+.timeline-item:nth-child(even){
+left:50%;
+}
+
+.timeline-content{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+font-size:22px;
+line-height:1.8;
+}
+
+.timeline-item::before{
+content:'❤';
+position:absolute;
+top:30px;
+right:-18px;
+background:#ff4d6d;
+width:40px;
+height:40px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.timeline-item:nth-child(even)::before{
+left:-18px;
+}
+
+/* PROMISE */
+
+.promise{
+text-align:center;
+background:linear-gradient(135deg,#ffd6de,#fff);
+border-radius:40px;
+padding:70px 40px;
+}
+
+.promise h2{
+font-size:60px;
+color:#ff4d6d;
+margin-bottom:40px;
+}
+
+.promise p{
+font-size:28px;
+line-height:2;
+}
+
+/* MESSAGE */
+
+.message-box{
+max-width:800px;
+margin:auto;
+background:white;
+padding:50px;
+border-radius:35px;
+box-shadow:0 10px 40px rgba(0,0,0,0.08);
+text-align:center;
+}
+
+.message-box p{
+font-size:24px;
+margin-bottom:30px;
+line-height:2;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:25px;
+border:none;
+outline:none;
+border-radius:25px;
+background:#fff5f7;
+font-size:20px;
+resize:none;
+color:#444;
+box-shadow:inset 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.send-btn{
+margin-top:25px;
+padding:18px 40px;
+border:none;
+background:#ff4d6d;
+color:white;
+font-size:22px;
+border-radius:50px;
+cursor:pointer;
+font-weight:bold;
+transition:.3s;
+}
+
+.send-btn:hover{
+transform:scale(1.05);
+}
+
+/* FORGIVE */
+
+.choice-container{
+max-width:850px;
+margin:auto;
+display:flex;
+gap:30px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.choice{
+flex:1;
+min-width:260px;
+background:white;
+padding:50px 30px;
+border-radius:35px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:.3s;
+}
+
+.choice:hover{
+transform:scale(1.05);
+}
+
+.choice h3{
+margin-top:20px;
+font-size:35px;
+color:#ff4d6d;
+}
+
+.choice p{
+margin-top:15px;
+font-size:22px;
+line-height:1.8;
+}
+
+.result{
+display:none;
+max-width:800px;
+margin:40px auto 0;
+background:white;
+padding:40px;
+border-radius:30px;
+text-align:center;
+font-size:28px;
+line-height:2;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+color:#ff4d6d;
+font-weight:bold;
+}
+
+/* FINAL */
+
+.final{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.final-box{
+background:white;
+padding:70px 50px;
+border-radius:40px;
+box-shadow:0 10px 40px rgba(0,0,0,0.1);
+max-width:900px;
+}
+
+.final-box h1{
+font-size:70px;
+color:#ff4d6d;
+margin-bottom:30px;
+}
+
+.final-box p{
+font-size:28px;
+line-height:2;
+}
+
+.big-heart{
+font-size:100px;
+margin:30px 0;
+animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-20px);
+}
+}
+
+footer{
+text-align:center;
+padding:30px;
+font-size:20px;
+color:#777;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p,
+.letter,
+.card p,
+.timeline-content,
+.promise p,
+.final-box p{
+font-size:20px;
+}
+
+.title{
+font-size:40px;
+}
+
+.timeline::before{
+left:20px;
+}
+
+.timeline-item{
+width:100%;
+padding-left:60px;
+padding-right:10px;
+margin-bottom:40px;
+}
+
+.timeline-item:nth-child(even){
+left:0;
+}
+
+.timeline-item:nth-child(odd){
+text-align:left;
+}
+
+.timeline-item::before{
+left:0;
+right:auto;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts">
+<span style="left:5%; animation-delay:0s;">❤</span>
+<span style="left:15%; animation-delay:2s;">❤</span>
+<span style="left:25%; animation-delay:4s;">❤</span>
+<span style="left:35%; animation-delay:1s;">❤</span>
+<span style="left:45%; animation-delay:3s;">❤</span>
+<span style="left:55%; animation-delay:5s;">❤</span>
+<span style="left:65%; animation-delay:2s;">❤</span>
+<span style="left:75%; animation-delay:4s;">❤</span>
+<span style="left:85%; animation-delay:1s;">❤</span>
+<span style="left:95%; animation-delay:3s;">❤</span>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-box">
+
+<h1>I'm Sorry ❤️</h1>
+
+<p>
+    Seni çok seviyorum
+Sen benim her şeyimsin
+Gözlerin çok güzel
+Seninle olmak çok güzel
+Kalbim sadece senin için atıyor
+Yanımda olman yeter
+Sensiz yapamam
+Sen benim en güzel hikayemsin
+Bir ömür seninle olsun istiyorum
+Gülüşüne aşığım
+Sen benim en güzel tesadüfümsün
+Hep seni düşlüyorum
+Sesin huzur gibi geliyor
+Senin yanında zaman duruyor
+Kalbim sana ait
+</p>
+
+<a href="#letter" class="btn">
+GO to our world babe
+</a>
+
+</div>
+
+</section>
+
+<!-- LETTER -->
+
+<section id="letter">
+
+<h2 class="title">رسالة ليك 💌</h2>
+
+<div class="letter">
+
+<p>
+يمكن إحنا اتخانقنا، ويمكن حصل كلام زعلنا إحنا الاتنين،
+بس الحاجة الوحيدة اللي متغيرتش أبدًا هي مكانتك عندي.
+</p>
+
+<p>
+أنا عارفة إني غلطت، وعارفة إن الزعل اللي جواك مش قليل،
+بس والله ما كان قصدي أوصلك للإحساس ده.
+</p>
+
+<p>
+كل اللي نفسي فيه دلوقتي إنك تبص على كل ده وتحس قد إيه أنا بحاول.بحاول أصلح كل حاجه تاني
+</p>
+
+<p>
+أنا يمكن معرفش أقول كل حاجة بطريقة صح،
+بس قلبي فعلًا متعلق بيك وبيخاف يزعلك.
+</p>
+
+<p>
+وجودك فرق معايا أكتر ما تتخيل،
+وكل لحظة حلوة بينا محفورة جوايا.
+</p>
+
+<p>
+وصدقني...
+لو الزمن رجع بيا لأي لحظة زعلتك فيها
+كنت هختار ألف طريقة تانية غير إنك تتضايق مني.
+</p>
+
+<p style="text-align:center; color:#ff4d6d; font-size:35px; font-weight:900;">
+أنا آسفة ❤️
+</p>
+
+</div>
+
+</section>
+
+<!-- LOVE -->
+
+<section>
+
+<h2 class="title">الحاجات اللي بحبها فيك ✨</h2>
+
+<div class="cards">
+
+<div class="card">
+<div class="emoji">🥺</div>
+<p>
+طريقتك الحنينة حتى وأنت متضايق.
+</p>
+</div>
+
+<div class="card">
+<div class="emoji">💖</div>
+<p>
+إنك كنت دايمًا موجود وقت ما أحتاجك.
+</p>
+</div>
+
+<div class="card">
+<div class="emoji">🌎</div>
+<p>
+إحساس الأمان اللي بحسه وأنا بكلمك.
+</p>
+</div>
+
+<div class="card">
+<div class="emoji">✨</div>
+<p>
+إنك بتخلي أي يوم عادي يبقى أحلى.
+</p>
+</div>
+
+<div class="card">
+<div class="emoji">🫶</div>
+<p>
+إنك شخص حقيقي وصعب يتكرر.
+</p>
+</div>
+
+<div class="card">
+<div class="emoji">❤️</div>
+<p>
+وإنك ببساطة... بقيت جزء من قلبي.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section>
+
+<h2 class="title">وعود مني ليك 🌷</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<div class="timeline-content">
+هسمعك أكتر وأفهمك قبل أي رد فعل.
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+هحاول أخلي أي خلاف بينا أهدى وأحسن.
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+مش هستهون أبدًا بأي حاجة تضايقك.
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-content">
+وهفضل أحاول أصلح لحد ما ترجع تضحكلي تاني.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- MESSAGE -->
+
+<section>
+
+<h2 class="title">سيبلي رسالة 💌</h2>
+
+<div class="message-box">
+
+<p>
+حتى لو لسه زعلان... نفسي أسمع منك ❤️
+</p>
+
+<textarea placeholder="اكتب أي حاجة نفسك تقولها..."></textarea>
+
+<button class="send-btn" onclick="sendMessage()">
+ابعتلي ❤️
+</button>
+
+<p id="messageSent" style="
+margin-top:20px;
+font-size:22px;
+color:#ff4d6d;
+font-weight:bold;
+display:none;
+">
+وصلتني رسالتك 🥺❤️
+</p>
+
+</div>
+
+</section>
+
+<!-- FORGIVE -->
+
+<section>
+
+<h2 class="title">لسه زعلان؟ 🥺</h2>
+
+<div class="choice-container">
+
+<div class="choice" onclick="stillMad()">
+
+<div style="font-size:70px;">😔</div>
+
+<h3>لسه زعلان</h3>
+
+<p>
+بس هفضل أحاول لحد ما ترجع تضحكلي.
+</p>
+
+</div>
+
+<div class="choice" onclick="forgiveMe()">
+
+<div style="font-size:70px;">🥹❤️</div>
+
+<h3>سامحتك</h3>
+
+<p>
+كنت مستني اللحظة دي ترجعنا زي الأول.
+</p>
+
+</div>
+
+</div>
+
+<div class="result" id="resultBox"></div>
+
+</section>
+
+<!-- SPECIAL -->
+
+<section>
+
+<div class="promise">
+
+<h2>تعرف إيه أكتر حاجة مزعلاني؟</h2>
+
+<p>
+إن الشخص اللي بحبه زعلان مني.
+وإن ابتسامته اللي كنت بحبها اختفت بسببي.
+علشان كده عملت الويب سايت ده كله مخصوص ليك.
+يمكن ميصلحش كل حاجة فورًا...
+بس أتمنى يخليك تحس قد إيه أنت مهم عندي.
+</p>
+
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<div class="final-box">
+
+<h1>ممكن تسامحني؟ 🥺</h1>
+
+<p>
+أنا مش عايزة أكسب خناقة...
+أنا عايزة أكسبك أنت.
+ولو الحب فعلًا بيبان في المحاولة،
+فأنا بحاول بكل قلبي أرجع كل حاجة حلوة بينا.
+</p>
+
+<div class="big-heart">❤️</div>
+
+<p>
+مستنية ضحكتك ترجع تاني.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+Made with love ❤️
+</footer>
+
+<script>
+
+function sendMessage(){
+document.getElementById('messageSent').style.display='block';
+}
+
+function stillMad(){
+document.getElementById('resultBox').style.display='block';
+document.getElementById('resultBox').innerHTML=
+'حتى لو لسه زعلان... أنا هفضل أحاول أصلح كل حاجة بينا ❤️';
+}
+
+function forgiveMe(){
+document.getElementById('resultBox').style.display='block';
+document.getElementById('resultBox').innerHTML=
+'أحلى قرار أخدته النهارده 🥹❤️';
+}
+
+</script>
+
+</body>
+</html>
